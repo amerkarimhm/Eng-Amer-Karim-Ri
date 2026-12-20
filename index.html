@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ري · حاسبة تصميم شبكة الري بالتنقيط — Eng Amer Karim</title>
+<meta name="description" content="حاسبة شبكة ري بالتنقيط: عدد الأشجار والنقّاطات، تصرف الشبكة، عدد الخطوط الجانبية والمناطق، تصرف المنطقة، وقت الري، وضغط المضخة. Eng Amer Karim">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="ري · حاسبة تصميم شبكة الري بالتنقيط — Eng Amer Karim">
+<meta property="og:description" content="المساحة والتباعد — والشبكة والمناطق.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Ri/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0c1014;--bg2:#121a21;--card:#16202a;--card2:#1b2833;--line:#273540;
+  --txt:#e9f0f4;--mut:#8fa3b0;--grn:#57c98b;--grn2:#8ff0b8;--amb:#f0b429;--red:#ef5b5b;--blu:#6aa9ff;
+  --r:16px;--sh:0 12px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 560px at 72% -10%,#182530 0%,var(--bg) 55%) fixed;color:var(--txt);
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em}
+a{color:var(--grn2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:rgba(12,16,20,.88);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.badge{border:1px solid var(--grn);color:var(--grn2);border-radius:999px;padding:1px 9px;font-size:.74rem;letter-spacing:.5px;font-weight:700}
+.nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0;font-size:.92rem;flex-wrap:wrap}
+.nav ul a{color:var(--mut)}.nav ul a:hover{color:var(--txt);text-decoration:none}
+.snd{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.snd[aria-pressed="true"]{color:var(--grn2);border-color:var(--grn)}
+.hero{padding:36px 0 8px}
+.hero .inner{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center}
+.kicker{color:var(--grn2);font-size:.85rem;letter-spacing:.6px;margin-bottom:6px}
+h1{font-size:clamp(1.65rem,3.3vw,2.5rem)}
+.lead{color:var(--mut);font-size:1.01rem;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:.8rem}
+.scene{position:relative;height:330px;width:100%;max-width:470px;margin-inline:auto;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,#16222c,#0e161c 70%);overflow:hidden;box-shadow:var(--sh)}
+.scene svg{display:block;width:100%;height:100%}
+.cap{position:absolute;top:10px;right:12px;text-align:right;font-size:.7rem;color:var(--mut);line-height:1.5;pointer-events:none}
+.cap b{display:block;color:#dbe9f1;font-size:.78rem}
+.sbadge{position:absolute;left:12px;top:12px;background:rgba(87,201,139,.14);border:1px solid rgba(87,201,139,.45);color:#9ff0c4;
+  border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;direction:rtl}
+.sbadge.warn{background:rgba(239,91,91,.15);border-color:rgba(239,91,91,.5);color:#ffb4b4}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.calc{margin:24px 0 38px;padding:22px}
+.calc h2{font-size:1.2rem;margin-bottom:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.presets button{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;transition:.18s}
+.presets button:hover{border-color:var(--grn);color:var(--grn2)}
+.presets button.cmp{border-style:dashed;opacity:.8}
+.presets button.on{background:rgba(87,201,139,.15);border-color:var(--grn);color:var(--grn2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 22px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:.88rem;color:var(--mut)}
+.f .row{display:flex;align-items:center;gap:10px}
+.f input[type=number],.f select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;width:100%}
+.f input[type=range]{width:100%;accent-color:var(--grn)}
+.f .val{min-width:92px;text-align:left;font-weight:700;color:var(--grn2);direction:ltr}
+.hint{font-size:.76rem;color:#728896}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px}
+.kpi .k{font-size:.77rem;color:var(--mut)}
+.kpi .v{font-size:1.2rem;font-weight:800;color:var(--grn2);margin-top:2px}
+.kpi .u{font-size:.74rem;color:var(--mut);font-weight:400}
+.kpi.hero-k{border-color:rgba(240,180,41,.55);background:rgba(240,180,41,.08)}
+.kpi.hero-k .v{color:var(--amb)}
+.note{margin-top:14px;border-right:3px solid var(--grn);background:rgba(87,201,139,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.88rem;color:#cfe0e9}
+.note.warn{border-color:var(--red);background:rgba(239,91,91,.09);color:#ffc9c9}
+section.blk{padding:32px 0;border-top:1px solid var(--line)}
+section.blk h2{font-size:1.28rem}
+.muted{color:var(--mut)}
+table.dt{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+table.dt th,table.dt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.dt th{color:var(--mut);font-size:.8rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}
+.steps li{counter-increment:s;position:relative;padding-right:44px;font-size:.93rem;color:#cfdde6}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:28px;height:28px;border-radius:50%;background:rgba(87,201,139,.14);
+  border:1px solid var(--grn);color:var(--grn2);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font-size:.86rem;color:var(--mut)}
+.finner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){
+  .hero .inner{grid-template-columns:1fr;gap:20px}
+  .scene{height:310px;width:100%;max-width:430px;margin-inline:auto}
+  .cap{display:none}
+  .nav ul{display:none}
+  .grid{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr 1fr}
+  .calc{padding:16px}
+}
+@media(max-width:420px){.res{grid-template-columns:1fr}}
+
+.scene .wv{animation:pulse 2.4s ease-out infinite}
+.scene .wv.b{animation-delay:.8s}.scene .wv.c{animation-delay:1.6s}
+@keyframes pulse{0%{opacity:.15;transform:scale(.92)}45%{opacity:.85}100%{opacity:0;transform:scale(1.12)}}
+.scene svg .wv{transform-origin:60px 150px}
+.chart{width:100%;height:auto;display:block;margin-top:10px}
+.chart text{font-size:9px;fill:#8fa3b0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">Eng Amer Karim</div>
+    <ul>
+      <li><a href="#calc">الحاسبة</a></li>
+      <li><a href="#net">الشبكة</a></li>
+      <li><a href="#method">طريقة الحساب</a></li>
+      <li><a href="#faq">أسئلة شائعة</a></li>
+      <li><a href="docs.html">التوثيق</a></li>
+    </ul>
+    <button class="snd" id="sndBtn" aria-pressed="false" type="button">الصوت: مقفول</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <div class="kicker">زراعة · شبكات ري</div>
+        <h1>ري — حاسبة تصميم شبكة الري بالتنقيط</h1>
+        <p class="lead">اكتب مساحة الأرض والتباعد بين النباتات وتصرف النقّاط، والحاسبة تطلع عدد النباتات والنقّاطات، وتصرف الشبكة، وعدد الخطوط الجانبية، وعدد المناطق اللي المضخة تقدر تخدمها، وتصرف كل منطقة، ووقت الري، وضغط المضخة.</p>
+        <div class="chips">
+          <span class="chip">النباتات والنقّاطات</span>
+          <span class="chip">تصرف الشبكة</span>
+          <span class="chip">الخطوط والمناطق</span>
+          <span class="chip">وقت الري</span>
+        </div>
+      </div>
+
+      <div class="scene" id="scene" aria-label="حقل بخط ري رئيسي وخطوط جانبية ونقّاطات بتنقيط">
+        <svg id="svg" viewBox="0 0 460 320" preserveAspectRatio="xMidYMid meet" role="img">
+          <defs>
+            <linearGradient id="gField" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1a2a22"/><stop offset="1" stop-color="#101a15"/>
+            </linearGradient>
+            <linearGradient id="gSky9" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#101a22"/><stop offset="1" stop-color="#0c1218"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="460" height="320" fill="url(#gSky9)"/>
+          <g id="gFieldG"></g>
+          <g id="gLaterals"></g>
+          <g id="gDrips"></g>
+          <g id="gDims"></g>
+          <g id="gLabels"></g>
+        </svg>
+        <div class="cap"><b>مسقط</b>الرسم بمقياس تخطيطي</div>
+        <div class="sbadge" id="sbadge">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel calc" id="calc">
+    <h2>بيانات الأرض</h2>
+    <div class="presets" id="presets">
+      <button type="button" data-p="garden">حديقة ٥٠٠ م²</button>
+      <button type="button" data-p="nursery">مشتل ١٠٠٠ م²</button>
+      <button type="button" data-p="field">حقل خضار ٥٠٠٠ م²</button>
+      <button type="button" data-p="orchard">بستان ٢٠٠٠٠ م²</button>
+    </div>
+
+    <div class="grid">
+      <div class="f">
+        <label for="len">طول الحقل — م</label>
+        <div class="row"><input type="range" id="len" min="5" max="400" step="1" value="24"><input type="number" id="lenN" min="5" max="400" step="1" value="24"><span class="val" id="lenV">٢٤</span></div>
+      </div>
+      <div class="f">
+        <label for="wid">عرض الحقل — م</label>
+        <div class="row"><input type="range" id="wid" min="5" max="400" step="1" value="21"><input type="number" id="widN" min="5" max="400" step="1" value="21"><span class="val" id="widV">٢١</span></div>
+      </div>
+      <div class="f">
+        <label for="sPlant">المسافة بين النباتات — م</label>
+        <div class="row"><input type="range" id="sPlant" min="0.2" max="8" step="0.1" value="3"><input type="number" id="sPlantN" min="0.2" max="8" step="0.1" value="3"><span class="val" id="sPlantV">٣٫٠٠</span></div>
+      </div>
+
+      <div class="f">
+        <label for="sRow">المسافة بين الصفوف — م</label>
+        <div class="row"><input type="range" id="sRow" min="0.2" max="8" step="0.1" value="3"><input type="number" id="sRowN" min="0.2" max="8" step="0.1" value="3"><span class="val" id="sRowV">٣٫٠٠</span></div>
+      </div>
+      <div class="f">
+        <label for="emit">تصرف النقّاط — لتر/ساعة</label>
+        <div class="row"><input type="range" id="emit" min="1" max="20" step="0.5" value="4"><input type="number" id="emitN" min="1" max="20" step="0.5" value="4"><span class="val" id="emitV">٤٫٠</span></div>
+      </div>
+
+      <div class="f">
+        <label for="perPlant">عدد النقّاطات لكل نبات</label>
+        <div class="row"><input type="range" id="perPlant" min="1" max="8" step="1" value="2"><input type="number" id="perPlantN" min="1" max="8" step="1" value="2"><span class="val" id="perPlantV">٢</span></div>
+      </div>
+      <div class="f">
+        <label for="maxLat">أقصى طول للخط الجانبي — م</label>
+        <div class="row"><input type="range" id="maxLat" min="20" max="150" step="5" value="60"><input type="number" id="maxLatN" min="20" max="150" step="5" value="60"><span class="val" id="maxLatV">٦٠</span></div>
+        <span class="hint">بيحدده هبوط الضغط المسموح وتصرف النقّاط.</span>
+      </div>
+
+      <div class="f">
+        <label for="pump">تصرف المضخة المتاح — م³/ساعة</label>
+        <div class="row"><input type="range" id="pump" min="1" max="120" step="1" value="10"><input type="number" id="pumpN" min="1" max="120" step="1" value="10"><span class="val" id="pumpV">١٠</span></div>
+      </div>
+      <div class="f">
+        <label for="depth">عمق الري اليومي — مم</label>
+        <div class="row"><input type="range" id="depth" min="1" max="15" step="0.5" value="5"><input type="number" id="depthN" min="1" max="15" step="0.5" value="5"><span class="val" id="depthV">٥٫٠</span></div>
+        <span class="hint">احتياج النبات في اليوم — من ١٢٦ «سقي» لو محتاج تحسبه بالتفصيل.</span>
+      </div>
+    </div>
+
+    <div class="res" id="res">
+      <div class="kpi hero-k"><div class="k">تصرف الشبكة</div><div class="v" id="oQ">—<span class="u"> م³/ساعة</span></div></div>
+      <div class="kpi"><div class="k">عدد النباتات</div><div class="v" id="oPlants">—</div></div>
+      <div class="kpi"><div class="k">عدد النقّاطات</div><div class="v" id="oEm">—</div></div>
+      <div class="kpi"><div class="k">الخطوط الجانبية</div><div class="v" id="oLats">—</div></div>
+      <div class="kpi"><div class="k">عدد المناطق</div><div class="v" id="oZones">—</div></div>
+      <div class="kpi"><div class="k">تصرف المنطقة</div><div class="v" id="oZq">—<span class="u"> م³/ساعة</span></div></div>
+      <div class="kpi"><div class="k">وقت الري لكل منطقة</div><div class="v" id="oTime">—<span class="u"> ساعة</span></div></div>
+      <div class="kpi"><div class="k">الحالة</div><div class="v" id="oState">—</div></div>
+    </div>
+    <div class="note" id="note">الحساب على تقسيم الأرض لشبكة مربعة والتباعد اللي كتبته، والمناطق بتتقسم على تصرف المضخة المتاح. تصميم الضغط والهيدروليكا التفصيلية بيحتاج مراجعة منفصلة.</div>
+  </section>
+
+  <section class="blk" id="net">
+    <h2>تفصيل الشبكة</h2>
+    <p class="muted">الشبكة بتتبني من تحت لفوق: نقّاطات على خط جانبي، خطوط جانبية على خط فرعي، وخطوط فرعية على الخط الرئيسي والمضخة. لو تصرف الشبكة أكبر من المضخة، بتتقسم مناطق وتتروى واحدة ورا التانية.</p>
+    <div class="panel" style="padding:6px 14px 14px">
+      <table class="dt" id="netTbl">
+        <thead><tr><th>البند</th><th>القيمة</th><th>من فين</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="blk" id="method">
+    <h2>إزاي بنحسب</h2>
+    <ol class="steps">
+      <li><b>عدد الصفوف:</b> عرض الحقل ÷ المسافة بين الصفوف (والنباتات متزحزحة نصف مسافة من الحدود).</li>
+      <li><b>نباتات الصف:</b> طول الحقل ÷ المسافة بين النباتات. وعدد النباتات = عدد الصفوف × نباتات الصف.</li>
+      <li><b>النقّاطات:</b> عدد النباتات × النقّاطات لكل نبات.</li>
+      <li><b>تصرف الشبكة:</b> النقّاطات × تصرف النقّاط ÷ ١٠٠٠ (م³/ساعة).</li>
+      <li><b>طول الصف:</b> هو طول الحقل نفسه، والخطوط الجانبية = عدد الصفوف × (طول الصف ÷ أقصى طول خط، مقرّب لفوق).</li>
+      <li><b>الخطوط الجانبية:</b> عدد الصفوف × عدد الأجزاء في الصف (طول الصف ÷ أقصى طول للخط، مقرّب لفوق).</li>
+      <li><b>المناطق:</b> تصرف الشبكة ÷ تصرف المضخة، مقرّب لفوق.</li>
+      <li><b>وقت الري:</b> (عمق الري × مساحة المنطقة ÷ ١٠٠٠) ÷ تصرف المنطقة.</li>
+    </ol>
+  </section>
+
+  <section class="blk" id="faq">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>ليه الخط الجانبي ليه طول أقصى؟</summary><p>لأن الضغط بيقل مع الطول بسبب الاحتكاك، فالنقّاطات في آخر الخط بتنقّط أقل من اللي في أوله. الطول الأقصى بيضمن إن الفرق بين أول نقّاط وآخر نقّاط ما يعديش ١٠–٢٠٪ من التصرف.</p></details>
+    <details><summary>ليه بتقسم مناطق؟</summary><p>المضخة ليها تصرف معين. لو الشبكة كلها محتاجة أكتر منه، بتفتح منطقة واحدة كل مرة والباقي مقفول. ده بيوفر مضخة كبيرة وبيخلي الضغط منتظم.</p></details>
+    <details><summary>وقت الري بيطلع ساعات طويلة — طبيعي؟</summary><p>في الشبكات الصغيرة بمضخة صغيرة، أيوه. الحل زيادة تصرف المضخة أو تقليل عمق الري وزيادة عدد الريات.</p></details>
+    <details><summary>الفرق بين ده و١٢٦ «سقي»؟</summary><p>«سقي» بيحسب احتياج النبات من الماء (التبخر والنتح). هنا بناخد الرقم ده كعمق ري وبنصمم الشبكة: نقّاطات وخطوط ومناطق ووقت. الاتنين بيكملوا بعض.</p></details>
+    <details><summary>الحساب ده يشمل الفلاتر والسمادة؟</summary><p>لأ. الفلاتر والسمادة والتحكم محتاجة حساب ضغط إضافي واختيار معدات حسب جودة المياه، وبتتضاف على ضغط المضخة.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap finner">
+    <div>Eng Amer Karim — حاسبة تصميم شبكة الري بالتنقيط · <a href="docs.html">التوثيق</a></div>
+    <div>
+      <a href="https://eng-amer-karim.vercel.app/">الموقع</a> ·
+      <a href="https://cv-amer.vercel.app/">السيرة الذاتية</a> ·
+      <a href="https://github.com/amerkarimhm">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var LAT="0123456789";var AR="٠١٢٣٤٥٦٧٨٩";
+function ar(v,d){ if(v===null||v===undefined||isNaN(v)) return "—";
+  var s=Number(v).toFixed(d===undefined?1:d); var neg=s.charAt(0)==="-"; if(neg) s=s.slice(1);
+  var out=""; for(var i=0;i<s.length;i++){var c=s.charAt(i); var k=LAT.indexOf(c); out += (k>=0? AR.charAt(k) : (c==="."? "٫":c));}
+  return (neg?"−":"")+out; }
+function el(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t); for(var k in a) e.setAttribute(k,a[k]); return e;}
+function $(id){return document.getElementById(id);}
+function num(id){var v=parseFloat($(id).value); return isNaN(v)?0:v;}
+function clampVal(id,dec){
+  var e=$(id); if(!e) return 0;
+  var v=parseFloat(e.value);
+  if(isNaN(v)) v=(e.defaultValue!==""?parseFloat(e.defaultValue):0)||0;
+  var mn=parseFloat(e.min), mx=parseFloat(e.max);
+  if(isFinite(mn)&&v<mn) v=mn;
+  if(isFinite(mx)&&v>mx) v=mx;
+  e.value=v;
+  var rid=id.replace(/N$/,""), r=$(rid);
+  if(r&&r!==e&&r.type==="range") r.value=v;
+  var vv=$(rid+"V"); if(vv) vv.textContent=ar(v,dec===undefined?2:dec);
+  return v;
+}
+
+function compute(){
+  var len=clampVal("lenN",0), wid=clampVal("widN",0);
+  var sp=clampVal("sPlantN",1), sr=clampVal("sRowN",1);
+  var emit=clampVal("emitN",0), perPlant=clampVal("perPlantN",0);
+  var maxLat=clampVal("maxLatN",0), pump=clampVal("pumpN",1), depth=clampVal("depthN",1);
+  var area=len*wid;
+  /* النباتات متزحزحة نصف مسافة من الحدود: عدد الصفوف = العرض ÷ تباعد الصفوف، ونباتات الصف = الطول ÷ تباعد النبات */
+  var rows=Math.max(1,Math.floor(wid/sr));
+  var perRow=Math.max(1,Math.floor(len/sp));
+  var plants=rows*perRow;
+  var emitters=plants*perPlant;
+  var Q=emitters*emit/1000;
+  var rowLen=len;
+  var partsPerRow=Math.ceil(rowLen/maxLat);
+  var laterals=rows*partsPerRow;
+  var zones=Math.max(1,Math.ceil(Q/pump));
+  var zoneQ=Q/zones;
+  var zoneArea=area/zones;
+  var hours=(depth*zoneArea/1000)/zoneQ;
+  var o={len:len,wid:wid,area:area,perRow:perRow,sp:sp,sr:sr,emit:emit,perPlant:perPlant,maxLat:maxLat,pump:pump,depth:depth,
+    plants:plants,emitters:emitters,Q:Q,rows:rows,rowLen:rowLen,partsPerRow:partsPerRow,laterals:laterals,
+    zones:zones,zoneQ:zoneQ,zoneArea:zoneArea,hours:hours};
+  window.__ri=o;
+
+  $("oQ").innerHTML=ar(Q,3)+'<span class="u"> م³/ساعة</span>';
+  $("oPlants").textContent=ar(plants,0);
+  $("oEm").textContent=ar(emitters,0);
+  $("oLats").textContent=ar(laterals,0);
+  $("oZones").textContent=ar(zones,0);
+  $("oZq").innerHTML=ar(zoneQ,3)+'<span class="u"> م³/ساعة</span>';
+  $("oTime").innerHTML=ar(hours,1)+'<span class="u"> ساعة</span>';
+  var st=$("oState"), note=$("note");
+  var longTime = hours>12;
+  if(longTime){
+    st.textContent="وقت الري طويل"; st.style.color="#f0b429";
+    note.className="note warn";
+    note.textContent="المنطقة محتاجة "+ar(hours,1)+" ساعة لكل رية — طويل. زوّد تصرف المضخة أو قلّل عمق الري وكرّر الرية مرتين.";
+  } else {
+    st.textContent="سليم"; st.style.color="#8ff0b8";
+    note.className="note";
+    note.textContent="الشبكة بتتصرف "+ar(Q,3)+" م³/ساعة على "+ar(zones,0)+" منطقة، كل منطقة "+ar(zoneQ,3)+" م³/ساعة وبتاخد "+ar(hours,1)+" ساعة. عدد الخطوط الجانبية "+ar(laterals,0)+" وطول الصف "+ar(rowLen,1)+" م.";
+  }
+  $("sbadge").className="sbadge"+(longTime?" warn":"");
+  $("sbadge").textContent=ar(Q,3)+" م³/س · "+ar(zones,0)+" منطقة";
+  drawScene(o);
+  drawTable(o);
+}
+
+var gFieldG=$("gFieldG"), gLat=$("gLaterals"), gDrip=$("gDrips"), gDims=$("gDims"), gLabels=$("gLabels");
+function drawScene(o){
+  gFieldG.textContent=""; gLat.textContent=""; gDrip.textContent=""; gDims.textContent=""; gLabels.textContent="";
+  var x0=64, x1=396, y0=70, y1=262;
+  gFieldG.appendChild(el("rect",{x:x0,y:y0,width:x1-x0,height:y1-y0,rx:4,fill:"url(#gField)",stroke:"#2f4a3c","stroke-width":"1.2"}));
+  var rows=Math.min(o.rows,7), parts=Math.min(o.partsPerRow,2);
+  var rh=(y1-y0)/rows;
+  for(var i=0;i<rows;i++){
+    var ly=y0+rh*(i+0.5);
+    gLat.appendChild(el("line",{x1:x0+14,y1:ly,x2:x1-14,y2:ly,stroke:"#4fa3d1","stroke-width":"2",opacity:".85"}));
+    for(var j=0;j<parts*5;j++){
+      var px=x0+24+(x1-x0-48)*(j+0.5)/(parts*5);
+      gLat.appendChild(el("circle",{cx:px,cy:ly,r:2.6,fill:"#57c98b"}));
+      if((i+j)%2===0){
+        var d=el("circle",{cx:px,cy:ly+7,r:1.8,fill:"#6aa9ff"});
+        d.setAttribute("class","drip");
+        gDrip.appendChild(d);
+      }
+    }
+  }
+  gFieldG.appendChild(el("line",{x1:x0+8,y1:y0+8,x2:x0+8,y2:y1-8,stroke:"#f0b429","stroke-width":"3"}));
+  function lab(x,y,txt,fill,size,anchor,rot){
+    var t=el("text",{x:x,y:y,fill:fill||"#8fa3b0","font-size":size||"10","text-anchor":anchor||"middle"});
+    if(rot) t.setAttribute("transform","rotate(-90 "+x+" "+y+")");
+    t.textContent=txt; gLabels.appendChild(t); return t;
+  }
+  lab(230, 40, ar(o.Q,3)+" م³/ساعة · "+ar(o.zones,0)+" منطقة · "+ar(o.laterals,0)+" خط","#ffd08a","11");
+  lab(230, 292, ar(o.plants,0)+" نبات · "+ar(o.emitters,0)+" نقّاط · "+ar(o.hours,1)+" ساعة/منطقة","#dbe9f1","10.5");
+  lab(x0+8, y1+16, "الخط الرئيسي","#f0b429","9","middle");
+}
+
+function drawTable(o){
+  var tb=$("netTbl").querySelector("tbody"); tb.textContent="";
+  var rows=[
+    ["مساحة الحقل", ar(o.area,0)+" م²", ar(o.len,0)+" × "+ar(o.wid,0)],
+    ["عدد الصفوف", ar(o.rows,0), ar(o.wid,0)+" ÷ "+ar(o.sr,2)+" (تقريب لتحت)"],
+    ["نباتات في الصف", ar(o.perRow,0), ar(o.len,0)+" ÷ "+ar(o.sp,2)+" (تقريب لتحت)"],
+    ["عدد النباتات", ar(o.plants,0), ar(o.rows,0)+" صف × "+ar(o.perRow,0)+" نبات"],
+    ["عدد النقّاطات", ar(o.emitters,0), ar(o.plants,0)+" × "+ar(o.perPlant,0)],
+    ["تصرف الشبكة", ar(o.Q,3)+" م³/ساعة", ar(o.emitters,0)+" × "+ar(o.emit,1)+" ÷ ١٠٠٠"],
+    ["طول الصف", ar(o.rowLen,1)+" م", "طول الحقل نفسه"],
+    ["أجزاء الصف", ar(o.partsPerRow,0), ar(o.rowLen,1)+" ÷ "+ar(o.maxLat,0)+" (تقريب لفوق)"],
+    ["الخطوط الجانبية", ar(o.laterals,0), ar(o.rows,0)+" × "+ar(o.partsPerRow,0)],
+    ["عدد المناطق", ar(o.zones,0), ar(o.Q,3)+" ÷ "+ar(o.pump,1)+" (تقريب لفوق)"],
+    ["تصرف المنطقة", ar(o.zoneQ,3)+" م³/ساعة", ar(o.Q,3)+" ÷ "+ar(o.zones,0)],
+    ["مساحة المنطقة", ar(o.zoneArea,0)+" م²", ar(o.area,0)+" ÷ "+ar(o.zones,0)],
+    ["وقت الري", ar(o.hours,2)+" ساعة", "("+ar(o.depth,1)+" × "+ar(o.zoneArea,0)+" ÷ ١٠٠٠) ÷ "+ar(o.zoneQ,3)]
+  ];
+  rows.forEach(function(r){
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+r[0]+"</td><td><b>"+r[1]+"</b></td><td class='muted'>"+r[2]+"</td>";
+    tb.appendChild(tr);
+  });
+}
+
+var snd=false, actx=null;
+function beep(f,dur,vol){ if(!snd) return;
+  try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    var o=actx.createOscillator(), g=actx.createGain(); o.type="sine"; o.frequency.value=f; g.gain.value=vol||0.05;
+    o.connect(g); g.connect(actx.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime+(dur||0.09));
+    o.stop(actx.currentTime+(dur||0.09)); }catch(e){} }
+
+function pair(rid,nid,vid,dec){
+  var r=$(rid), n=$(nid), v=$(vid);
+  function set(val){
+    val=Math.max(parseFloat(r.min), Math.min(parseFloat(r.max), val));
+    r.value=val; n.value=val; if(v) v.textContent=ar(val,dec);
+    compute();
+  }
+  r.addEventListener("input",function(){ set(parseFloat(r.value)); });
+  n.addEventListener("input",function(){ set(parseFloat(n.value)||0); });
+}
+pair("len","lenN","lenV",0); pair("wid","widN","widV",0); pair("sPlant","sPlantN","sPlantV",2); pair("sRow","sRowN","sRowV",2);
+pair("emit","emitN","emitV",1); pair("perPlant","perPlantN","perPlantV",0); pair("maxLat","maxLatN","maxLatV",0);
+pair("pump","pumpN","pumpV",0); pair("depth","depthN","depthV",1);
+
+var PRESETS={
+  garden:{len:24,wid:21,sPlant:3,sRow:3,emit:4,perPlant:2,maxLat:60,pump:10,depth:5},
+  nursery:{len:40,wid:25,sPlant:1,sRow:1,emit:2,perPlant:2,maxLat:50,pump:8,depth:4},
+  field:{len:100,wid:50,sPlant:0.5,sRow:0.5,emit:4,perPlant:1,maxLat:60,pump:10,depth:5},
+  orchard:{len:200,wid:100,sPlant:5,sRow:5,emit:8,perPlant:4,maxLat:90,pump:20,depth:6}
+};
+Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(b){
+  b.addEventListener("click",function(){
+    var p=PRESETS[b.getAttribute("data-p")]; if(!p) return;
+    Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(x){x.classList.remove("on");});
+    b.classList.add("on");
+    Object.keys(p).forEach(function(k){
+      $(k).value=p[k]; $(k+"N").value=p[k];
+      var v=$(k+"V"); if(v) v.textContent=ar(p[k],(k==="sPlant"||k==="sRow"||k==="emit"||k==="depth")?((k==="emit"||k==="depth")?1:2):0);
+    });
+    compute(); beep(620,.1,.05);
+  });
+});
+$("sndBtn").addEventListener("click",function(){
+  snd=!snd; this.setAttribute("aria-pressed", snd?"true":"false");
+  this.textContent=snd?"الصوت: مفتوح":"الصوت: مقفول"; if(snd) beep(440,.1,.05);
+});
+document.querySelectorAll("#presets button")[0].classList.add("on");
+compute();
+})();
+</script>
+</body>
+</html>
