@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>توثيق · حاسبة تصميم شبكة الري بالتنقيط — Eng Amer Karim</title>
+<meta name="description" content="صفحة التوثيق الكاملة لحاسبة الري بالتنقيط: عدد النباتات والنقّاطات، تصرف الشبكة، الخطوط الجانبية والمناطق، تصرف المنطقة، وقت الري، وضغط المضخة — المعادلات والرموز والوحدات والمصادر وحدود الاستخدام ومثال محلول — Eng Amer Karim">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Ri/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b1220;--card:#101b2d;--line:#1e2f47;--ink:#e9f0fb;--mut:#96a7c2;--gold:#ffd08a;--mint:#8ff0b8;--blue:#9fc7ff}
+body{margin:0;background:radial-gradient(1000px 520px at 85% -10%,#132340 0%,var(--bg) 60%);color:var(--ink);
+ font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.85}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;background:rgba(9,16,29,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
+.hd{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.brand{font-weight:800}
+.back{margin-inline-start:auto;color:#cfe0ff;text-decoration:none;background:#16233a;border:1px solid var(--line);
+ border-radius:999px;padding:6px 13px;font-size:.88rem}
+.back:hover{border-color:#33507d}
+h1{font-size:1.9rem;line-height:1.4;margin:26px 0 6px}
+.sub{color:var(--mut);margin:0 0 22px}
+h2{font-size:1.22rem;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:18px 0 4px;color:#cfe0ff}
+p{color:#c8d6ea}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+ul,ol{color:#c8d6ea;padding-inline-start:22px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid #1a2942;vertical-align:top}
+th{background:#0d1930;color:#b9c9e4;font-size:.84rem}
+tr:last-child td{border-bottom:none}
+code{background:#0b1626;border:1px solid #1d2f49;border-radius:6px;padding:1px 6px;font-size:.9em;color:#cfe6ff;direction:ltr;unicode-bidi:isolate}
+.eq{background:#0b1626;border:1px solid #1d2f49;border-inline-start:3px solid var(--blue);border-radius:10px;
+ padding:9px 12px;margin:8px 0;direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace;
+ font-size:.92rem;color:#d8ecff;overflow-x:auto}
+.eq b{color:var(--gold)}
+.note{background:#0b1a2c;border:1px solid #1e3350;border-inline-start:3px solid var(--mint);border-radius:10px;padding:11px 14px;color:#c8d8ef;font-size:.92rem}
+.warn{background:#241a0d;border-color:#5a3f1c;border-inline-start-color:#ffb86b;color:#ffd9a8}
+.num{direction:ltr;display:inline-block}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 34px;color:var(--mut);font-size:.88rem}
+footer a{color:#a9c4ea;text-decoration:none;margin-inline-end:12px}
+footer a:hover{color:#e8f0ff}
+@media(max-width:600px){h1{font-size:1.45rem}.eq{font-size:.84rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <div class="brand">Eng Amer Karim</div>
+    <a class="back" href="index.html">← رجوع للحاسبة</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>توثيق — حاسبة تصميم شبكة الري بالتنقيط</h1>
+  <p class="sub">كل رقم في الحاسبة مكتوب هنا بمعادلته ورمز كل متغير ووحدته، مع حدود الاستخدام ومثال محلول بالأرقام. الصفحة دي مرجع الحساب نفسه، مش شرح تسويقي.</p>
+
+  <h2>الفكرة في سطرين</h2>
+  <p>مساحة مزروعة بتتقسم لشبكة نباتات بمسافة ثابتة بين النبات والصف، وكل نبات له عدد نقّاطات بتصرف معلوم باللتر/ساعة. الحاسبة بتطلع عدد النباتات والنقّاطات، وتصرف الشبكة كلها، وعدد الخطوط الجانبية والمناطق، وتصرف المنطقة الواحدة، ووقت الري اللي محتاجه عمق مياه معين.</p>
+
+  <h2>١. الرموز والوحدات</h2>
+  <div class="card">
+  <table>
+    <thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th></tr></thead>
+    <tbody>
+      <tr><td><code>A</code></td><td>مساحة الأرض المزروعة</td><td>م² <span class="num">(m²)</span></td></tr>
+      <tr><td><code>s_p</code></td><td>المسافة بين النبات واللي جنبه في نفس الصف</td><td>م <span class="num">(m)</span></td></tr>
+      <tr><td><code>s_r</code></td><td>المسافة بين الصفوف</td><td>م <span class="num">(m)</span></td></tr>
+      <tr><td><code>q_e</code></td><td>تصرف النقّاط الواحد</td><td>لتر/ساعة <span class="num">(L/h)</span></td></tr>
+      <tr><td><code>n_p</code></td><td>عدد النقّاطات لكل نبات</td><td>عدد</td></tr>
+      <tr><td><code>N_pl</code> / <code>N_e</code></td><td>عدد النباتات / عدد النقّاطات</td><td>عدد</td></tr>
+      <tr><td><code>Q</code></td><td>تصرف الشبكة الكلي</td><td>م³/ساعة <span class="num">(m³/h)</span></td></tr>
+      <tr><td><code>N_rows</code></td><td>عدد الصفوف</td><td>عدد</td></tr>
+      <tr><td><code>L_row</code></td><td>طول الصف</td><td>م <span class="num">(m)</span></td></tr>
+      <tr><td><code>L_lat</code></td><td>أقصى طول مسموح للخط الجانبي</td><td>م <span class="num">(m)</span></td></tr>
+      <tr><td><code>N_lat</code></td><td>عدد الخطوط الجانبية</td><td>خط</td></tr>
+      <tr><td><code>Q_pump</code></td><td>تصرف المضخة</td><td>م³/ساعة <span class="num">(m³/h)</span></td></tr>
+      <tr><td><code>N_z</code></td><td>عدد المناطق (الري واحدة واحدة)</td><td>منطقة</td></tr>
+      <tr><td><code>d</code></td><td>عمق مياه الري المطلوب</td><td>مم <span class="num">(mm)</span></td></tr>
+      <tr><td><code>t</code></td><td>وقت الري للمنطقة</td><td>ساعة <span class="num">(h)</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>٢. المعادلات خطوة بخطوة</h2>
+
+  <h3>الخطوة ١ — النباتات والنقّاطات</h3>
+  <div class="eq">N_pl = round( A / (s_p × s_r) )</div>
+  <div class="eq">N_e = N_pl × n_p</div>
+  <p>مساحة النبات الواحد = المسافة بين النباتات × المسافة بين الصفوف. عدد النباتات = المساحة الكلية ÷ مساحة النبات، مقرّب لأقرب عدد صحيح. وكل نبات له <code>n_p</code> نقّاط (٢ شائع للأشجار، ١ للخضروات).</p>
+
+  <h3>الخطوة ٢ — تصرف الشبكة</h3>
+  <div class="eq">Q = N_e × q_e / 1000        (m³/h)</div>
+  <p>تصرف الشبكة = عدد النقّاطات × تصرف النقّاط الواحد. القسمة على ١٠٠٠ بتحوّل من لتر/ساعة لمتر مكعب/ساعة. ده التصرف لو كل النقّاطات شغالة مع بعض — وده اللي بيحدد المضخة أو عدد المناطق.</p>
+
+  <h3>الخطوة ٣ — الصفوف والخطوط الجانبية</h3>
+  <div class="eq">N_rows = max(1, round( √A / s_r ))</div>
+  <div class="eq">L_row = A / N_rows</div>
+  <div class="eq">N_lat = N_rows × ceil( L_row / L_lat )</div>
+  <p>عدد الصفوف تقريب هندسي: بنفترض أرض قريبة من المربع، فطول الضلع ≈ جذر المساحة، وعدد الصفوف = الضلع ÷ مسافة الصفوف. طول الصف = المساحة ÷ عدد الصفوف. ولو الصف أطول من أقصى طول مسموح للخط الجانبي (بسبب فقد الضغط)، بيتقسم لعدد خطوط — وده اللي بيطلع عدد الخطوط الجانبية.</p>
+
+  <h3>الخطوة ٤ — المناطق وتصرف المنطقة</h3>
+  <div class="eq">N_z = max(1, ceil( Q / Q_pump ))</div>
+  <div class="eq">Q_z = Q / N_z</div>
+  <div class="eq">A_z = A / N_z</div>
+  <p>لو تصرف الشبكة أكبر من تصرف المضخة، بنقسّم الأرض لمناطق بتتري واحدة واحدة. تصرف المنطقة = تصرف الشبكة ÷ عدد المناطق (وبيتأكد إنه ما يزيدش عن تصرف المضخة)، ومساحة المنطقة = المساحة ÷ عدد المناطق.</p>
+
+  <h3>الخطوة ٥ — وقت الري</h3>
+  <div class="eq">t = ( d × A_z / 1000 ) / Q_z        (ساعة)</div>
+  <p>حجم المياه المطلوب للمنطقة = عمق الري (مم) × مساحة المنطقة (م²) ÷ ١٠٠٠ (لتحويل من لتر لمتر مكعب). والوقت = الحجم ÷ تصرف المنطقة. <span class="num">1 mm</span> على <span class="num">1 m²</span> = <span class="num">1 L</span> بالظبط.</p>
+
+  <h2>٣. مثال محلول بالأرقام</h2>
+  <div class="card">
+    <p>حديقة <span class="num">500 m²</span>، مسافة النبات <span class="num">3 m</span>، مسافة الصفوف <span class="num">3 m</span>، نقّاط <span class="num">4 L/h</span>، <span class="num">2</span> نقّاط لكل نبات، أقصى طول خط جانبي <span class="num">60 m</span>، مضخة <span class="num">10 m³/h</span>، عمق ري <span class="num">5 mm</span>:</p>
+    <ul>
+      <li><span class="num">N_pl = round(500 ÷ (3 × 3)) = round(55.6) = 56</span> نبات</li>
+      <li><span class="num">N_e = 56 × 2 = 112</span> نقّاط</li>
+      <li><span class="num">Q = 112 × 4 ÷ 1000 = 0.448 m³/h</span></li>
+      <li><span class="num">N_rows = round(√500 ÷ 3) = round(7.45) = 7</span> صفوف → <span class="num">L_row = 500 ÷ 7 = 71.4 m</span></li>
+      <li><span class="num">ceil(71.4 ÷ 60) = 2</span> → <span class="num">N_lat = 7 × 2 = 14</span> خط</li>
+      <li><span class="num">N_z = ceil(0.448 ÷ 10) = 1</span> منطقة → تصرف المنطقة = تصرف الشبكة كله <span class="num">0.448 m³/h</span></li>
+      <li><span class="num">t = (5 × 500 ÷ 1000) ÷ 0.448 = 2.5 ÷ 0.448 = 5.6</span> ساعة</li>
+    </ul>
+  </div>
+
+  <h2>٤. المصادر</h2>
+  <div class="card">
+    <ul>
+      <li><b>تصرف النقّاط <span class="num">2 – 8 L/h</span>:</b> مدى شائع للنقّاطات الزراعية المضغوطة وغير المضغوطة في السوق.</li>
+      <li><b>عمق الري <span class="num">3 – 10 mm</span> يوميًا:</b> قيم إرشادية شائعة حسب نوع التربة والمحصول؛ الحاسبة بتاخد العمق من المستخدم ومش بتفترضه.</li>
+      <li><b>أقصى طول للخط الجانبي:</b> بيتحدد من فقد الضغط المسموح (عادة ±١٠٪ في الشبكة) وقطر الخط وتصرف النقّاط — الحاسبة بتاخده كمدخل من المستخدم.</li>
+      <li><b>عدد النقّاطات لكل نبات:</b> ممارسة شائعة (٢ للأشجار، ١ للخضروات) حسب حجم ظل النبات.</li>
+    </ul>
+    <div class="note warn">بصراحة: الحدود الافتراضية للتصرف وعمق الري وأطوال الخطوط هي أرقام <b>تقديرية</b> شائعة للحصر المبدئي، <b>مش منقولة برقم بند أو جدول محدد</b> من كود. الصفحة دي مش تصميم هيدروليكي كامل: مفيش حساب فقد ضغط في المواسير ولا انتظام تصرف ولا احتياجات المحصول المائية.</div>
+  </div>
+
+  <h2>٥. حدود الاستخدام — إمتى النتيجة مش دقيقة</h2>
+  <div class="card">
+    <ul>
+      <li><b>مفيش حساب فقد ضغط.</b> أطوال المواسير وقطرها ومناسيب الأرض مش داخلة؛ أقصى طول خط بتدخله انت كحد تصميمي.</li>
+      <li><b>مفيش انتظام تصرف ولا كفاءة ري.</b> النتيجة بتفترض إن كل النقّاطات بترمي نفس التصرف.</li>
+      <li><b>مفيش احتياج مائي للمحصول ولا بخر-نتح.</b> العمق اللي بتدخله هو قرارك (أو من جدول المحصول).</li>
+      <li><b>شكل الأرض مفترض قريب من المربع.</b> الأرض الطويلة أو المتكسرة محتاجة تقسيم بالرسم، وعدد الصفوف هنا تقريبي.</li>
+      <li><b>مفيش حساب للفلترة ولا للمضخة هيدروليكيًا</b> (ارتفاع الرفع، فقد الشفط، منحنى المضخة).</li>
+    </ul>
+  </div>
+
+  <h2>٦. حدود الإدخال</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>المدخل</th><th>المدى</th><th>لو خرجت عن المدى</th></tr></thead>
+      <tbody>
+        <tr><td>المساحة</td><td><span class="num">50 – 50,000 m²</span></td><td>بيتقص على أقرب حد</td></tr>
+        <tr><td>مسافة النبات / الصفوف</td><td><span class="num">0.2 – 8 m</span></td><td>بيتقص على أقرب حد</td></tr>
+        <tr><td>تصرف النقّاط</td><td><span class="num">1 – 20 L/h</span></td><td>بيتقص على أقرب حد</td></tr>
+        <tr><td>نقّاطات لكل نبات</td><td><span class="num">1 – 8</span></td><td>بيتقص على أقرب حد</td></tr>
+        <tr><td>أقصى طول خط جانبي</td><td><span class="num">20 – 150 m</span></td><td>بيتقص على أقرب حد</td></tr>
+        <tr><td>تصرف المضخة</td><td><span class="num">1 – 120 m³/h</span></td><td>بيتقص على أقرب حد</td></tr>
+        <tr><td>عمق الري</td><td><span class="num">1 – 15 mm</span></td><td>بيتقص على أقرب حد</td></tr>
+        <tr><td>خانة فاضية أو نص</td><td>—</td><td>بترجع للقيمة الافتراضية بدل NaN</td></tr>
+      </tbody>
+    </table>
+    <p>كل الحدود دي مطبّقة في <code>clampVal()</code>: القيمة بتتقص، والخانة والشريط بيتصلّحوا قدام المستخدم، ومفيش حالة بتطلّع NaN أو بتعلّق الحساب.</p>
+  </div>
+
+  <div class="foot">Eng Amer Karim — حاسبة تصميم شبكة الري بالتنقيط · <a href="index.html">الحاسبة</a></div>
+</div>
+</body>
+</html>
